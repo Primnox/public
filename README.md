@@ -21,3 +21,14 @@ Developers can write a simple `manifest.json` and a Python script, publish it, a
 ### Contributing
 
 Feel free to fork this repository, add your own custom Primnox extensions, and submit a pull request!
+
+---
+
+## 🔮 Coming Soon
+
+The Primnox extensions platform is evolving rapidly. Here is a sneak peek at what we're working on:
+- **Global Keybinding API**: Map custom multi-key combinations directly to your extension logic.
+- **Vision Modifiers**: Inject custom computer vision overlays and filters straight into the screen-scraping pipeline.
+- **App-Specific Context Triggers**: Extensions that dynamically activate or sleep based on which application the user is currently focused on.
+- **Extension Sandboxing V2**: Enhanced security constraints ensuring complete isolation between plugins.
+- **In-App Marketplace UI**: Browse, download, and manage community extensions directly inside the Primnox dashboard!
