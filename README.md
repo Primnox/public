@@ -134,6 +134,34 @@ A floating always-on-top overlay that surfaces what matters without interrupting
 
 Get a free Groq key at [console.groq.com](https://console.groq.com).
 
+### 🦙 How to Link Ollama (Local AI)
+
+Primnox supports running 100% locally with Ollama. No API keys or cloud queries are sent for chat operations when using local mode.
+
+1. **Install Ollama:**
+   Download and install Ollama from [ollama.com](https://ollama.com).
+
+2. **Pull a Model:**
+   Open a terminal and download your preferred model (e.g. `llama3.2` or `mistral`):
+   ```bash
+   ollama pull llama3.2
+   ```
+
+3. **Start Ollama:**
+   Ensure Ollama is running in the background. If it isn't running in your system tray, start it from the terminal:
+   ```bash
+   ollama serve
+   ```
+
+4. **Connect in Primnox Settings:**
+   - Open Primnox and navigate to **Settings** (or through the onboarding workflow).
+   - Change your **Active Model** to `Ollama: Local / Hybrid (No API Key)`.
+   - Ensure the `Ollama_URL` is set to `http://localhost:11434` (the default).
+   - Select your pulled model (e.g., `llama3.2:latest`) from the model dropdown list.
+   - Click **Check Status** to verify the connection.
+
+*Note: Since speech-to-text (transcription) requires specialized processing, you can optionally add a free Groq API key in Settings to handle voice inputs via Whisper, even while using Ollama for chat text generation.*
+
 ---
 
 ## 🔮 Coming Soon
