@@ -1,17 +1,20 @@
-# Primnox Extensions
+# Primnox
 
-Welcome to the community extensions repository for Primnox!
+> A personal AI operating environment for your desktop. Listens, remembers, researches, and acts, without sending your data anywhere it shouldn't go.
 
-## 🚀 The Platform
-Primnox isn't just an app, it's an orchestrator. We're building a unified API so the community can build their own custom "skills" or extensions. Basically, we provide the core engine and the screen-scraping pipeline, and the community can build whatever niche integrations they want. This makes the ecosystem infinitely scalable! 😤
-
-## 🛡️ The Sandboxing
-Community extensions run in a sandboxed environment, but they are incredibly powerful. Extensions can register custom triggers—like hotkeys, screen state changes, or voice commands—to hook straight into the main Primnox core.
-
-## 🛒 The Marketplace
-Developers can write a simple `manifest.json` and a Python script, publish it, and anyone can load it into their local Primnox workspace with just one click.
+**Current Version:** `v0.1.0` | **Windows Beta** | [Download](https://github.com/Primnox/public/releases/tag/v0.1.0)
 
 ---
+
+## What is Primnox?
+
+Primnox is a desktop-native AI assistant that runs entirely on your machine. No cloud subscriptions required beyond an optional API key. It integrates with your OS at the system level: reads your screen, monitors your clipboard, captures meetings, manages your calendar, and builds a persistent memory of your work over time.
+
+---
+
+## 🔌 Primnox Extensions & Skills
+
+Primnox isn't just an app, it's an orchestrator. We have a unified API so you can build your own custom "skills" or extensions. We provide the core engine and the screen-scraping pipeline, and you can build whatever integrations you want! 🚀
 
 ### 🛠️ Directory Structure
 
@@ -20,7 +23,116 @@ Developers can write a simple `manifest.json` and a Python script, publish it, a
 
 ### Contributing
 
-Feel free to fork this repository, add your own custom Primnox extensions, and submit a pull request!
+Feel free to fork this repository, add your own custom Primnox extensions under the appropriate folder, and submit a pull request!
+
+---
+
+## Features
+
+### 🧠 AI Chat
+- Persistent, folder-organised chat sessions with full history.
+- Real-time streaming responses.
+- Right-click context menu on sessions: Pin, Move to Folder, Auto-assign, Delete.
+- Reference any previous conversation as context within a new message.
+- Multi-model support — switch between providers in Settings without restarting.
+
+### ⚡ AI Model Routing
+Primnox routes inference across multiple providers with automatic fallback — if one fails or rate-limits, the next kicks in seamlessly.
+
+Supported: **Groq**, **OpenAI**, **Anthropic**, **Ollama** (local).
+
+### 🔬 Deep Research
+- Multi-round research engine with live streaming output.
+- Three depth modes: **Fast**, **Standard**, **Deep**.
+- Produces a structured cited report with headings, bullet lists, and source badges.
+- Live progress log as it works — stop anytime.
+
+### 📝 Notes
+- Rich text editor — full markdown, headings, lists, code blocks.
+- Auto-saves continuously.
+- Pinning, workspace/folder filtering, full-text search.
+- Context panel: word count, read time, table of contents, quick actions.
+- Knowledge Graph view — visualise connections between notes.
+
+### 🧩 Memory
+- Every conversation and observation can be saved to a persistent memory store.
+- Full-text search across all memories.
+- Memories older than 7 days are automatically compressed into weekly summaries — key facts preserved, storage kept lean.
+- No auto-deletion — you delete memories manually from Data Vault.
+- Memory categories: `work`, `personal`, `project`, `session`.
+
+### ✅ Tasks
+- Add, complete, and delete tasks from the dashboard or via chat.
+- Priority levels: low, normal, urgent.
+
+### ⏰ Reminders
+- Set a reminder with a message and a delay — fires as a notification when due.
+
+### 📅 Calendar
+- Full calendar: month grid, week strip, day agenda.
+- Connects to Google Calendar, Outlook, Apple Calendar, and any CalDAV source.
+- Dynamic Island integration — upcoming events surface as ambient strips.
+
+### 🎙️ Meeting Recordings
+- Records system audio during meetings.
+- Browse recordings by date with transcript and summary preview.
+- Manual delete only — nothing disappears until you review it.
+
+### 🏝️ Dynamic Island
+A floating always-on-top overlay that surfaces what matters without interrupting your flow:
+- AI state, focus duration, Now Playing, productivity score.
+- Error detection with AI-generated fix suggestions.
+- Background task progress.
+- Proactive alerts with quick-action suggestions.
+- Minimising the main window transitions Primnox into Island Mode.
+
+### 🛡️ Smart Clipboard
+- Monitors clipboard for sensitive data (API keys, passwords, card numbers) and alerts you immediately.
+- **Smart Paste**: paste anything → AI rewrites it for the active context → drops the improved version back to your clipboard.
+
+### 📊 Dashboard
+- Daily overview: today's events, tasks, reminders, recent meetings, current focus.
+- Quick navigation to all major sections.
+
+### ⌨️ Command Palette
+- Global `Ctrl+K` palette accessible from anywhere in the app.
+- Type naturally to navigate, search, run actions, or ask the AI.
+
+### 🧬 Ambient Intelligence
+- **Emotion Engine**: detects your mood from conversation history and adapts its tone accordingly.
+- **Learning Profiler**: learns how you communicate and adjusts over time.
+- **Flow State Tracker**: detects deep focus and shows how long you've been in it.
+- **Error Streak Detector**: notices repeated errors and flags them proactively.
+
+### 🔒 Encrypted Backups
+- End-to-end encrypted backups to your storage of choice: S3, Backblaze B2, Cloudflare R2, Google Drive, Dropbox, or self-hosted.
+- Protected by a 12-word seed phrase — we cannot decrypt your data even if we wanted to.
+- Auto-syncs every 24 hours.
+
+### 🔌 Skills
+- Pluggable background skills that run alongside the main AI — shown as strips in the Dynamic Island.
+- Drop any `*_skill.py` file into `backend/skills/` and Primnox auto-discovers it on next startup.
+- Two base classes: `BaseSkill` for chat/file-triggered skills, `BaseIslandSkill` for Dynamic Island strips.
+
+### 🚀 Onboarding
+13-step guided setup covering privacy preferences, API key connection, voice settings, workspace creation, and personalisation. Existing users are automatically skipped past it after updates.
+
+### 🔄 Auto-Updater
+- Silent background update checks against GitHub Releases.
+- Prompts to install when a new version is ready.
+
+---
+
+## Supported AI Providers
+
+| Provider | Free tier | Needs key |
+|---|---|---|
+| Groq | ✅ Generous free tier | ✅ |
+| OpenAI | ❌ | ✅ |
+| Anthropic | ❌ | ✅ |
+| Ollama (local) | ✅ Fully free | ❌ |
+
+Get a free Groq key at [console.groq.com](https://console.groq.com).
 
 ---
 
@@ -28,7 +140,6 @@ Feel free to fork this repository, add your own custom Primnox extensions, and s
 
 The Primnox extensions platform is evolving rapidly. Here is a sneak peek at what we're working on:
 - **Global Keybinding API**: Map custom multi-key combinations directly to your extension logic.
-- **Vision Modifiers**: Inject custom computer vision overlays and filters straight into the screen-scraping pipeline.
-- **App-Specific Context Triggers**: Extensions that dynamically activate or sleep based on which application the user is currently focused on.
-- **Extension Sandboxing V2**: Enhanced security constraints ensuring complete isolation between plugins.
+- **Vision Modifiers**: Inject computer vision overlays straight into the screen-scraping pipeline.
+- **App-Specific Context Triggers**: Extensions that activate or sleep based on which application is currently focused.
 - **In-App Marketplace UI**: Browse, download, and manage community extensions directly inside the Primnox dashboard!
